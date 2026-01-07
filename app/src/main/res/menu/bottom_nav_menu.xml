@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 首页 Tab -->
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="首页" />
+
+    <!-- 预算 Tab -->
+    <item
+        android:id="@+id/navigation_budget"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="预算" />
+
+    <!-- 新增：设置 Tab -->
+    <item
+        android:id="@+id/navigation_settings"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="设置" />
+
+</menu>

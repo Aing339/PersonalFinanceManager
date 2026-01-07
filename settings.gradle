@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+
+        // =======================================================
+        // 关键修正：添加下面这一行，告诉 Gradle 去哪里找 MPAndroidChart
+        // =======================================================
+        maven { url 'https://jitpack.io' }
+    }
+}
+rootProject.name = "PersonalFinanceManager"
+include ':app'

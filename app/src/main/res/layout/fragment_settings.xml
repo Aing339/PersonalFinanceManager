@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- "设置" TextView -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="设置"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"
+        android:layout_gravity="center_horizontal"/>
+
+    <!-- 外观设置 CardView -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="外观" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="选择应用主题" android:layout_marginTop="4dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
+                <Button android:id="@+id/button_theme_light" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="浅色"/>
+                <Button android:id="@+id/button_theme_dark" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="深色" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"/>
+                <Button android:id="@+id/button_theme_system" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="跟随系统"/>
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 数据管理 CardView -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="数据管理" android:textSize="18sp" android:textStyle="bold"/>
+
+            <!--
+              ==========================================================
+               关键修正：为“导出数据”按钮添加正确的 android:id
+              ==========================================================
+            -->
+            <Button
+                android:id="@+id/button_export_data"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="导出账单为 CSV 文件"
+                android:layout_marginTop="16dp"/>
+
+            <Button
+                android:id="@+id/button_clear_data"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="清除所有账单数据"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="?attr/colorError"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 汇率换算 CardView -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="实时汇率换算" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+                <EditText android:id="@+id/edit_text_amount_to_convert" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="输入金额" android:inputType="numberDecimal" android:autofillHints="" />
+                <Spinner android:id="@+id/spinner_from_currency" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="换算为" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                <TextView android:id="@+id/text_view_converted_result" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="0.00" android:textSize="24sp" android:textStyle="bold" android:textColor="?attr/colorPrimary"/>
+                <Spinner android:id="@+id/spinner_to_currency" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+            </LinearLayout>
+            <Button android:id="@+id/button_convert_currency" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="点击换算"/>
+            <TextView android:id="@+id/text_view_rate_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_gravity="center_horizontal" android:textSize="12sp" android:text="汇率数据由 ExchangeRate-API 提供"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- "关于" TextView -->
+    <TextView
+        android:id="@+id/text_view_app_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="32dp"
+        android:text="App Version 1.0.0"/>
+
+</LinearLayout>
